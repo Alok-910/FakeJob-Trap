@@ -1,0 +1,6 @@
+SYNTHETIC TEST FIXTURE — NOT A REAL JOB ADVERTISEMENT
+This fictional posting exists only to test the FAKE JOB TRAP upload workflow.
+It is not a real employer or vacancy and has no ground-truth fraud label.
+Role: Example Operations Assistant
+Description: Organize fictional office records and coordinate routine tasks.
+Requirements: Clear communication and basic spreadsheet skills.

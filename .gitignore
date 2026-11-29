@@ -18,7 +18,7 @@ models/model_config.json
 models/label_mapping.json
 models/training_history.json
 models/evaluation_metrics.json
-reports/model/
+reports/model/*
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -53,3 +53,24 @@ pnpm-debug.log*
 # Do not commit any dataset or model material, including files added later.
 data/
 models/
+
+# Protect any future environment variants and transient test/build output.
+.venv*/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/__pycache__/
+**/*.py[cod]
+**/node_modules/
+**/dist/
+**/dist-public/
+**/test-results/
+**/playwright-report/
+*.tsbuildinfo
+*.log
+
+# Keep only non-sensitive, derived evaluation summaries from reports/model.
+reports/model/*
+!reports/model/confusion_matrix.csv
+!reports/model/evaluation_metrics.json
+!reports/model/training_history.json

@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: fake-job-trap-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: uvicorn api.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: PYTHONPATH
+        value: src
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://fake-job-trap-frontend.onrender.com
+
+  - type: web
+    name: fake-job-trap-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: corepack enable && corepack prepare pnpm@11.25.0 --activate && pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_API_BASE_URL
+        value: https://fake-job-trap-api.onrender.com

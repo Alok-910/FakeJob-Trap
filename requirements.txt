@@ -1,0 +1,2 @@
+# Use the verified local Windows CUDA environment and pinned API dependencies.
+-r requirements-gpu.txt

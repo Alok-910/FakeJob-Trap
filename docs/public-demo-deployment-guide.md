@@ -6,7 +6,7 @@ This guide publishes a **static information website** on Render's free Static Si
 
 The existing local frontend and prediction workflow are left in place. The public build has a separate HTML entry point, React component, Vite configuration, output directory, and Render blueprint. The public site does not import the API client or model artifacts. Its prominent notice says public prediction is unavailable.
 
-The trained model and dataset rights remain unresolved. This static project overview does not publish or execute either artifact and does not cure those rights questions. Before pushing the repository, create a **private GitHub repository** and confirm that ignored data, model files, credentials, virtual environments, and generated artifacts are not staged. Do not add these files to the public site assets.
+The trained model and dataset rights remain unresolved. This static project overview does not publish or execute either artifact and does not cure those rights questions. Before publishing, decide repository visibility explicitly and verify that ignored data, model files, credentials, virtual environments, and generated artifacts are not staged. This project already has Git history; do not initialize another repository. Do not add these files to the public site assets.
 
 ## Files used
 
@@ -39,38 +39,36 @@ Open the local address printed by Vite. Stop it with `Ctrl+C` after review.
 
 ## GitHub setup (manual; no repository is created by this guide)
 
-1. This workspace did not have Git repository metadata when this guide was prepared. Review `.gitignore` and the pending files before initializing Git. Do not force-add ignored paths.
-2. Create a **private** GitHub repository in your own account. This guide does not create it.
-3. In PowerShell, from the project root, initialize Git if needed and stage the website source and guide:
+1. This workspace is already a Git repository. Review `.gitignore`, branch, remote, and pending files. Do not run `git init` or force-add ignored paths.
+2. Create or select a GitHub repository in your own account and verify its visibility and access. This guide does not create it.
+3. In PowerShell, from the project root, stage only the reviewed website source and guide (do not initialize Git or use `git add -A`):
 
    ```powershell
    Set-Location '<project-root>'
-   git init
-   git branch -M main
    git add .gitignore render-public-demo.yaml docs/public-demo-deployment-guide.md frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml frontend/public-demo.html frontend/tsconfig.public.json frontend/vite.public.config.ts frontend/src/PublicDemo.tsx frontend/src/public-demo.css
    git status --short
    git diff --cached --name-only
    ```
 
    Review every staged path. `frontend/node_modules/`, `frontend/dist/`, `frontend/dist-public/`, virtual environments, raw/processed data, and model artifacts must not appear. If any sensitive path appears, unstage it and correct the ignore/staging selection before continuing.
-4. Commit and connect to the private repository using the URL shown by GitHub:
+4. Commit and connect to the approved repository using the URL shown by GitHub:
 
    ```powershell
    git commit -m "Prepare public FAKE JOB TRAP information demo"
-   git remote add origin <private-GitHub-repository-URL>
+   git remote add origin <GitHub-repository-URL>
    git push -u origin main
    ```
 
    This guide does not execute these commands or push anything.
-5. Keep the repository private. Render needs access to the repository to build it; the deployed static site itself will be publicly viewable.
+5. Keep repository contents limited to approved files. Render needs access to the repository to build it; the deployed static site itself will be publicly viewable.
 
-Because the repository contains other project source and documentation, do not make it public as part of publishing this informational site. If Render's current free Static Site integration cannot access the private repository under your account, stop and resolve repository access without publishing a public source repository or adding model/data artifacts.
+Public source publication requires a separate review of every included file and the unresolved dataset/model rights. Do not publish model/data artifacts. If the chosen repository visibility or Render access is unsuitable, stop and resolve access without changing visibility as a workaround.
 
 ## Render setup
 
 The supplied `render-public-demo.yaml` defines only a static site. It has no API service, plan charge, secret, or model artifact source. Render Static Sites are the free service type; no paid plan should be selected.
 
-1. Sign in to Render and connect the private GitHub repository.
+1. Sign in to Render and connect the approved GitHub repository.
 2. Choose **New → Blueprint** and select the repository, or create a Static Site with the equivalent settings below.
 3. For Blueprint deployment, select `render-public-demo.yaml` as the Blueprint file. Confirm the preview contains exactly one service named `fake-job-trap-public-demo`, of type Static Site, with no backend service.
 4. If configuring a Static Site manually, use:

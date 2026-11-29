@@ -1,0 +1,12 @@
+# Linux CPU inference runtime for Render. Keep separate from requirements-gpu.txt.
+# PyTorch CPU wheels are published by the official PyTorch package index.
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.7.0+cpu
+numpy==2.5.5
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pypdf==7.1.1
+huggingface_hub==1.33.0

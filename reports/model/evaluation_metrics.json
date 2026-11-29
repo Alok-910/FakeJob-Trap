@@ -1,0 +1,48 @@
+{
+  "threshold": 0.5,
+  "score_interpretation": "uncalibrated sigmoid score; not a calibrated probability",
+  "record_count": 231,
+  "class_distribution": {
+    "legitimate_0": 124,
+    "fraudulent_1": 107
+  },
+  "accuracy": 0.935064935064935,
+  "precision": 0.9509803921568627,
+  "recall": 0.9065420560747663,
+  "f1": 0.9282296650717703,
+  "roc_auc": 0.9610340669279469,
+  "fraud_class": {
+    "precision": 0.9509803921568627,
+    "recall": 0.9065420560747663,
+    "f1": 0.9282296650717703
+  },
+  "confusion_matrix": [
+    [
+      119,
+      5
+    ],
+    [
+      10,
+      97
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "legitimate_0",
+    "fraudulent_1"
+  ],
+  "test_split_leakage_check": {
+    "train_test_overlap": 0,
+    "validation_test_overlap": 0
+  },
+  "best_epoch_selected_on_validation": 7,
+  "best_validation": {
+    "loss": 0.2539300764429158,
+    "accuracy": 0.9051724137931034
+  },
+  "training_environment": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch_version": "2.7.0+cu128",
+    "cuda_runtime": "12.8"
+  }
+}

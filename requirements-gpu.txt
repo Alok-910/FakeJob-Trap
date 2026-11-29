@@ -1,0 +1,14 @@
+# Project GPU environment: Windows x64, CUDA 12.8 PyTorch build.
+# CPU-only PyTorch is intentionally excluded.
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.7.0+cu128
+numpy==2.5.5
+matplotlib==3.10.8
+fastapi==0.165.0
+uvicorn==0.54.0
+# TestClient backend required by the installed Starlette release.
+httpx2==2.16.2
+python-multipart==0.0.34
+pypdf==7.1.1

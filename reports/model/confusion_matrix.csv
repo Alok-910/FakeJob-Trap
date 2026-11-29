@@ -1,0 +1,3 @@
+actual/predicted,legitimate_0,fraudulent_1
+legitimate_0,119,5
+fraudulent_1,10,97

@@ -1,0 +1,41 @@
+%PDF-1.4
+% synthetic test fixture
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 536 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 48 750 Tm (SYNTHETIC TEST FIXTURE  NOT A REAL JOB ADVERTISEMENT) Tj
+1 0 0 1 48 730 Tm (This fictional posting exists only to test the FAKE JOB TRAP upload workflow.) Tj
+1 0 0 1 48 710 Tm (It is not a real employer or vacancy and has no ground-truth fraud label.) Tj
+1 0 0 1 48 690 Tm (Role: Example Operations Assistant) Tj
+1 0 0 1 48 670 Tm (Description: Organize fictional office records and coordinate routine tasks.) Tj
+1 0 0 1 48 650 Tm (Requirements: Clear communication and basic spreadsheet skills.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000034 00000 n 
+0000000083 00000 n 
+0000000140 00000 n 
+0000000266 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+922
+%%EOF
