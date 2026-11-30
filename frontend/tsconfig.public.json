@@ -16,5 +16,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "files": ["src/PublicDemo.tsx"]
+  "files": ["src/public-demo-main.tsx", "src/PublicDemo.tsx"]
 }
