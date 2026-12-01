@@ -1,0 +1,85 @@
+name: Temporary Linux dependency smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Python 3.12.10
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+
+      - name: Verify Python version
+        run: |
+          python -c "import sys; print(sys.version); assert sys.version_info[:3] == (3, 12, 10)"
+
+      - name: Create isolated environment
+        run: |
+          python -m venv "$RUNNER_TEMP/fjt-linux-deps"
+
+      - name: Install exact Render requirements
+        run: |
+          "$RUNNER_TEMP/fjt-linux-deps/bin/python" -m pip install --disable-pip-version-check --no-cache-dir -r requirements-render.txt
+
+      - name: Check dependency consistency
+        run: |
+          "$RUNNER_TEMP/fjt-linux-deps/bin/python" -m pip check
+
+      - name: Verify package versions, CPU-only Torch, and backend imports
+        run: |
+          "$RUNNER_TEMP/fjt-linux-deps/bin/python" - <<'PY'
+          from importlib.metadata import version
+
+          import torch
+          import numpy
+          import fastapi
+          import uvicorn
+          import huggingface_hub
+
+          expected = {
+              "torch": "2.7.0+cpu",
+              "numpy": "2.5.5",
+              "fastapi": "0.165.0",
+              "uvicorn": "0.54.0",
+              "python-multipart": "0.0.34",
+              "pypdf": "7.1.1",
+              "huggingface-hub": "1.33.0",
+          }
+
+          for package, wanted in expected.items():
+              actual = version(package)
+              print("{}=={}".format(package, actual))
+              assert actual == wanted, "{}: expected {}, got {}".format(package, wanted, actual)
+
+          assert torch.cuda.is_available() is False
+          assert torch.version.cuda is None
+          print("CUDA available: False")
+          print("Torch CUDA runtime: None")
+
+          import fake_job_trap.preprocessing
+          import fake_job_trap.inference
+          import fake_job_trap.model
+          import api.app.config
+          import api.app.main
+          import api.app.schemas
+          import api.app.middleware
+          import api.app.services.document_extractor
+          import api.app.services.artifact_downloader
+          import api.app.services.model_service
+
+          print("Project backend imports: OK")
+          PY
